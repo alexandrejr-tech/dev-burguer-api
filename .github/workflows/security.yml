@@ -56,14 +56,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: ${{ matrix.language }}
           build-mode: none
 
       - name: Analisar
         id: analyze
-        uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: /language:${{ matrix.language }}
           upload: ${{ env.CAN_UPLOAD == 'true' && 'always' || 'never' }}
@@ -142,7 +142,7 @@ jobs:
           done <<< "$BUILD_ARGS"
           docker build "${args[@]}" --tag app:security-scan .
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
@@ -226,14 +226,14 @@ jobs:
 
       - name: Enviar dependências para a aba Security
         if: always() && env.CAN_UPLOAD == 'true' && steps.dependencies.outputs.sarif == 'true'
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: ${{ runner.temp }}/trivy-results/dependencies.sarif
           category: trivy-dependencies
 
       - name: Enviar imagem para a aba Security
         if: always() && env.CAN_UPLOAD == 'true' && steps.image.outputs.sarif == 'true'
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: ${{ runner.temp }}/trivy-results/image.sarif
           category: trivy-image
@@ -290,7 +290,7 @@ jobs:
 
       - name: Enviar para a aba Security
         if: always() && env.CAN_UPLOAD == 'true' && hashFiles('gitleaks.sarif') != ''
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: gitleaks.sarif
           category: gitleaks
